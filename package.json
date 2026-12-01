@@ -1,0 +1,30 @@
+{
+  "name": "touched-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Open-source customizable frontend & zero-DB Vercel blog template for touched.page / touched-node",
+  "type": "module",
+  "packageManager": "pnpm@10.6.5",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "node --import tsx ./src/dev.ts",
+    "typecheck": "tsc --noEmit",
+    "build:widgets": "esbuild src/widgets/index.ts --bundle --format=iife --global-name=TouchedWidgets --platform=browser --outfile=public/widgets.browser.js",
+    "build": "pnpm run build:widgets && pnpm run typecheck"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.8",
+    "hono": "^4.7.4",
+    "markdown-it": "^15.0.3"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^22.13.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

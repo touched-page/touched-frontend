@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+!.env.example
+public/widgets.browser.js
+.DS_Store
+*.log
+*.tsbuildinfo
