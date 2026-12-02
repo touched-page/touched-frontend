@@ -2,7 +2,7 @@ import MarkdownIt from 'markdown-it';
 import { makeEditorialCoverDataUri } from './data/covers.js';
 import { formatEditorialDate, sanitizeEditorialStatus } from './utils/format-editorial.js';
 import { isWorkNsfw, resolveSafeWorkImageUrl, type NsfwWorkLike } from './utils/nsfw.js';
-import { isVerifiedSourceUrl } from '../utils/verified-sources.js';
+import { isVerifiedSourceUrl } from './utils/verified-sources.js';
 import type {
   DisplayMode,
   SpaceArticle,
