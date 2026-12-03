@@ -16,16 +16,28 @@ English | [简体中文](./README.zh-CN.md) | [Frontend Guide](https://touched-p
   <img alt="touched.page Personal Media Library aesthetic reference" src="https://touched-page.github.io/screenshots/en/library-light.png" />
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://touched-page.github.io/screenshots/en/topic-share-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="https://touched-page.github.io/screenshots/en/topic-share-light.png" />
+  <img alt="touched.page /t/:id Gallery Pill Tier Wall with 96px pill lane and 88x132px posters" src="https://touched-page.github.io/screenshots/en/topic-share-light.png" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://touched-page.github.io/screenshots/en/article-reader-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="https://touched-page.github.io/screenshots/en/article-reader-light.png" />
+  <img alt="touched.page native post reader with live-hydrated inline <touched-work-card> embeds" src="https://touched-page.github.io/screenshots/en/article-reader-light.png" />
+</picture>
+
 ---
 
 ## Why `touched-frontend` Exists
 
-Your domain and typography should never be tied to one hosted skin. `touched-frontend` separates **presentation** from **storage** (see [Architecture & Open-Core](https://touched-page.github.io/guide/architecture)): keep your library and essays on `touched.page` or your self-hosted `touched-node`, and ship any custom look on Vercel with zero database ops.
+Your domain and typography should never be tied to one hosted skin. `touched-frontend` separates **presentation** from **storage** (see [Architecture & Open-Core](https://touched-page.github.io/guide/architecture)): keep your library, Tab 3 personal overlays, and posts on `touched.page` or your self-hosted `touched-node`, and ship any custom look on Vercel with zero database ops.
 
-- **Pure Carbon Gallery Dark (`#09090B`) & Porcelain Light (`#F4F5F8`) aesthetic**: Follows `touched.page` design tokens—neutral carbon canvas with `1px` top specular highlights so 2:3 artwork leads, `color-scheme: only light` in Light mode, strictly 2 concepts (**Reviews** + **Posts**), and verified circular source badges.
+- **Pure Carbon Gallery Dark (`#09090B`) & Porcelain Light (`#F4F5F8`) aesthetic**: Follows `touched.page` design tokens—neutral carbon canvas with `1px` top specular highlights so 2:3 artwork leads, `color-scheme: only light` in Light mode, strictly 2 concepts (**Reviews** + **Posts**, excluding unrated/`ready` works from public reviews), gallery pill tier walls, and verified circular source badges across `84` authoritative sources.
 - **Server-side key isolation**: `TOUCHED_API_KEY` stays strictly in server functions—never bundled into browser JS.
 - **Cloud or Self-Hosted**: Switch between `https://touched.page` and your own `touched-node` by changing two env vars.
-- **Built-in `<touched-work-card>`**: Builds a zero-dependency Shadow DOM Web Component (`public/widgets.browser.js`) for Hugo, Astro, Hexo, WordPress, or plain HTML.
+- **Built-in `<touched-work-card>`**: Builds the same zero-dependency Shadow DOM Web Component (`public/widgets.browser.js`) used inside native `touched.page` posts (live-hydrated inline `<touched-work-card>`) for Hugo, Astro, Hexo, WordPress, or plain HTML.
 
 ## Architecture
 
@@ -92,14 +104,14 @@ Customize `src/styles.ts`, `src/styles-sections.ts`, and `src/components/*.ts` f
 
 | Repository | Role | Docs & Tools |
 | --- | --- | --- |
-| [`touched-page/touched-node`](https://github.com/touched-page/touched-node) | Single-user self-hosted Personal Media Library, blog, federated catalog search, `/t/:id` topics & `/mcp` node (Docker + embedded PGlite / PostgreSQL) | [Self-Hosting](https://touched-page.github.io/guide/self-hosting) · [Architecture](https://touched-page.github.io/guide/architecture) |
-| [`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend) | Zero-DB Vercel personal blog & library template + `<touched-work-card>` Web Component | [Frontend Guide](https://touched-page.github.io/guide/frontend) |
-| [`touched-page/extension`](https://github.com/touched-page/extension) | Chrome / Edge Manifest V3 1-click capture extension (`defaultVisibility: public`) & `v1.2.0` 12-site starter rule pack with safe circular badges | [Extension Guide](https://touched-page.github.io/guide/extension) · [Rule Validator](https://touched-page.github.io/guide/extension#interactive-rule-pack-validator) |
+| [`touched-page/touched-node`](https://github.com/touched-page/touched-node) | Single-user self-hosted Personal Media Library & blog (Reviews + Posts) with bundled MIT `workers/catalog-edge` (URL-paste `/v1/extract` & 10 keyless search providers), `/t/:id` topics, `/mcp` & embedded PGlite / PostgreSQL | [Self-Hosting](https://touched-page.github.io/guide/self-hosting) · [Architecture](https://touched-page.github.io/guide/architecture) |
+| [`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend) | Zero-DB Vercel personal blog (`Me · Posts · Library`) & `<touched-work-card>` Web Component | [Frontend Guide](https://touched-page.github.io/guide/frontend) |
+| [`touched-page/extension`](https://github.com/touched-page/extension) | Optional Chrome / Edge (MV3) companion for Cloudflare/login-walled sites & 1-click capture while browsing (`84` verified sources + `v1.2.0` 12-site / 14-rule starter pack with safe circular badges) | [Extension Guide](https://touched-page.github.io/guide/extension) · [Rule Validator](https://touched-page.github.io/guide/extension#interactive-rule-pack-validator) |
 | [`touched-page/extension-store`](https://github.com/touched-page/extension-store) | Community declarative site-rules registry (`registry.json` + automated ReDoS/badge/schema validator) | [Submit Rule PR](https://touched-page.github.io/guide/extension#submit-a-site-rule-pr) |
-| [`touched-page/touched-android`](https://github.com/touched-page/touched-android) | Lightweight Android thin-shell (`touched`) with `ACTION_SEND` share capture, zero-CORS bridge & native Soft-Nav mobile shell | [Android Shell](https://touched-page.github.io/guide/android) · [Preview APK](https://github.com/touched-page/touched-android/releases/download/v0.1.0-preview.1/touched-android-v0.1.0-preview.1.apk) |
+| [`touched-page/touched-android`](https://github.com/touched-page/touched-android) | Lightweight Android thin-shell (`touched`) complementing Mobile PWA `/share` & `catalog.touched.page` with `ACTION_SEND`, zero-CORS on-device bridge & native Soft-Nav shell | [Android Shell](https://touched-page.github.io/guide/android) · [Preview APK](https://github.com/touched-page/touched-android/releases/download/v0.1.0-preview.1/touched-android-v0.1.0-preview.1.apk) |
 | [`touched-page/mcp`](https://github.com/touched-page/mcp) | Official Model Context Protocol (MCP) server (Remote Streamable HTTP `/mcp` + local `stdio` CLI) with 12 safe tools | [MCP Guide](https://touched-page.github.io/guide/mcp) |
 | [`touched-page/touched-page.github.io`](https://github.com/touched-page/touched-page.github.io) | Official site, founder manifesto, Open-Core architecture, `touched.json v1` playground & badge/rule validator | [Live Docs](https://touched-page.github.io/) · [Playground](https://touched-page.github.io/guide/protocol#interactive-protocol-playground) |
-| [`touched-page/.github`](https://github.com/touched-page/.github) | Organization profile, ecosystem index & community standards | [EN Profile](https://github.com/touched-page) · [简体中文](https://github.com/touched-page/.github/blob/main/profile/README.zh-CN.md) |
+| [`touched-page/.github`](https://github.com/touched-page/.github) | Organization profile, 8-repo ecosystem index & community standards | [EN Profile](https://github.com/touched-page) · [简体中文](https://github.com/touched-page/.github/blob/main/profile/README.zh-CN.md) |
 
 ## Contributing & License
 
