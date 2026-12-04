@@ -1,13 +1,16 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
+import {
+  ADULT_SOURCE_NAMESPACES,
+  isAdultSourceNamespace,
+  normalizeKnownHdCoverUrl,
+} from '../shared/index.js';
 import { escapeHtml } from '../widgets/index.js';
 
 export type NsfwDisplayMode = 'hide' | 'blur' | 'show';
 
 export const VALID_NSFW_MODES: readonly NsfwDisplayMode[] = ['hide', 'blur', 'show'];
 
-export const ADULT_WORK_NAMESPACES = ['erogamescape', 'fanza', 'getchu', 'dlsite'] as const;
-
-const ADULT_WORK_NAMESPACE_SET = new Set<string>(ADULT_WORK_NAMESPACES);
+export const ADULT_WORK_NAMESPACES = ADULT_SOURCE_NAMESPACES;
 
 export const nsfwModeContext = new AsyncLocalStorage<NsfwDisplayMode>();
 
@@ -24,8 +27,7 @@ export function parseNsfwModeStrict(raw: unknown): NsfwDisplayMode | null {
 }
 
 export function isAdultNamespace(ns?: string | null): boolean {
-  if (!ns) return false;
-  return ADULT_WORK_NAMESPACE_SET.has(ns.trim().toLowerCase());
+  return isAdultSourceNamespace(ns);
 }
 
 export interface NsfwWorkLike {
@@ -113,9 +115,9 @@ export function resolveSafeWorkImageUrl(
   const trimmed = (rawUrl || '').trim();
   if (!trimmed) return '';
   if (isNsfw) {
-    return unwrapProxyImageUrl(trimmed);
+    return normalizeKnownHdCoverUrl(unwrapProxyImageUrl(trimmed));
   }
-  return proxyFn(trimmed);
+  return proxyFn(normalizeKnownHdCoverUrl(trimmed));
 }
 
 const NSFW_EYE_OFF_SVG =
