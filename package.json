@@ -2,7 +2,7 @@
   "name": "touched-frontend",
   "private": true,
   "version": "0.1.0",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "description": "Open-source customizable frontend & zero-DB Vercel blog template for touched.page / touched-node",
   "type": "module",
   "packageManager": "pnpm@10.6.5",
