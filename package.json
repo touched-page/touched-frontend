@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "license": "Apache-2.0",
-  "description": "Open-source customizable frontend & zero-DB Vercel blog template for touched.page / touched-node",
+  "description": "Customizable personal blog and media library template for Vercel, plus an embeddable work card for any site",
   "type": "module",
   "packageManager": "pnpm@10.6.5",
   "engines": {
